@@ -1,0 +1,71 @@
+project_name: healthcare_mvp
+
+services:
+  frontend:
+    type: web_app
+    framework: react
+    features:
+      - patient_login
+      - appointment_booking
+      - report_view
+    port: 3000
+
+  backend:
+    type: api_server
+    framework: nodejs
+    features:
+      - authentication_otp
+      - appointment_management
+      - report_upload
+      - patient_management
+    port: 5000
+
+  database:
+    type: database
+    engine: mongodb
+    collections:
+      - patients
+      - appointments
+      - reports
+      - admins
+
+  notification_service:
+    type: external_service
+    provider: whatsapp_api
+    features:
+      - appointment_reminder
+
+  admin_panel:
+    type: web_app
+    framework: react
+    features:
+      - manage_patients
+      - manage_reports
+      - dashboard
+
+auth:
+  method: otp
+  provider: firebase_auth
+
+deployment:
+  environment: cloud
+  provider: aws
+  services:
+    - frontend
+    - backend
+    - database
+
+workflow:
+  patient:
+    - login
+    - book_appointment
+    - upload_report
+    - view_history
+
+  hospital:
+    - login
+    - view_patients
+    - upload_reports
+
+  system:
+    - send_whatsapp_reminder
